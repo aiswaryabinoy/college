@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Teacher - Smart Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    .edit-box {
+      width: 550px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .edit-input {
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 2px solid #e1e5e9;
+      padding: 15px 20px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+    .edit-input:focus {
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      outline: none;
+    }
+    .edit-button {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: 600;
+      padding: 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .edit-button:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    nav { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    .navbar-brand {
+      color: #333 !important;
+      font-weight: 700;
+    }
+    .nav-link {
+      color: #666 !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #667eea !important;
+    }
+    .nav-link.text-danger {
+      color: #e74c3c !important;
+    }
+    .nav-link.text-danger:hover {
+      color: #c0392b !important;
+    }
+    select.edit-input {
+      color: #333;
+      background: #f8f9fa;
+    }
+    select.edit-input:focus {
+      background: white;
+    }
+    img.preview-img {
+      border-radius: 15px;
+      margin-bottom: 20px;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border: 3px solid #667eea;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark px-4">
+    <a class="navbar-brand fw-bold" href="#">Smart Portal</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="{% url 'userhome' %}" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
+        <li class="nav-item"><a href="{% url 'loginpage' %}" class="nav-link">LOGOUT</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Edit Form -->
+  <div class="edit-box text-center">
+    <h2 class="mb-4">Edit Teacher Details</h2>
+    <form id="signupForm" action="{% url 'update_teacher' teacher.id %}" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <input type="text" class="edit-input form-control" name="fname" value="{{ teacher.user.first_name }}" placeholder="Firstname" required>
+      <input type="text" class="edit-input form-control" name="lname" value="{{ teacher.user.last_name }}" placeholder="Lastname" required>
+      <input type="text" class="edit-input form-control" name="uname" value="{{ teacher.user.username }}" placeholder="Username" required>
+      <input type="text" class="edit-input form-control" name="add" value="{{ teacher.address }}" placeholder="Address" required>
+      <input type="number" class="edit-input form-control" name="age" value="{{ teacher.age }}" placeholder="Age" required>
+      <input type="email" id="email" class="edit-input form-control" name="mail" value="{{ teacher.user.email }}" placeholder="Email Address" required>
+      <input type="number" id="phone" class="edit-input form-control" name="phone" value="{{ teacher.phone }}" placeholder="Phone Number" required>
+
+      <!-- Current image preview -->
+      {% if teacher.image %}
+        <img src="{{ teacher.image.url }}" alt="Current Image" class="preview-img">
+      {% else %}
+        <p>No image uploaded</p>
+      {% endif %}
+
+      <!-- Upload new image -->
+      <input type="file" class="edit-input form-control" name="img" accept="image/*">
+
+      <!-- Course Selection Dropdown -->
+      <select id="course" class="edit-input form-control" name="c" required>
+        {% for c in course %}
+          <option value="{{ c.id }}" {% if teacher.course.id == c.id %}selected{% endif %}>{{ c.coursename }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="edit-button btn">Update</button>
+    </form>
+
+    {% for msg in messages %}
+      <div class="alert alert-info mt-3">{{ msg }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- JS to hide current course -->
+  <script>
+    function hideSelectedOption(dropdownId, selectedValue) {
+      const dropdown = document.getElementById(dropdownId);
+      if (!dropdown) return;
+      for (let option of dropdown.options) {
+        if (option.value === selectedValue) {
+          option.style.display = 'none';
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const selectedValue = "{{ teacher.course.id }}";
+      hideSelectedOption('course', selectedValue);
+    });
+  </script>
+
+  <!-- Validation Script -->
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(event) {
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      const phoneRegex = /^\d{10}$/;
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+
+      if (!phoneRegex.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        event.preventDefault();
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address.");
+        event.preventDefault();
+        return;
+      }
+    });
+  </script>
+
+</body>
+</html>

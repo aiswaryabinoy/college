@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Calculator</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="p-5">
+
+    <h2>Simple Django Calculator</h2>
+    <form action="{% url 'resultsum' %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>First Number</label>
+            <input type="text" name="num1" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Second Number</label>
+            <input type="text" name="num2" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Operation</label>
+            <select name="operation" class="form-control">
+                <option value="add">Addition (+)</option>
+                <option value="sub">Subtraction (-)</option>
+                <option value="mul">Multiplication (×)</option>
+                <option value="div">Division (÷)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Calculate</button>
+    </form>
+
+    {% if result is not None %}
+        <div class="mt-4">
+            <h4>Result: {{ result }}</h4>
+        </div>
+    {% endif %}
+</body>
+</html>

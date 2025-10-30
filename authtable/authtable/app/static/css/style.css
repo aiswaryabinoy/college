@@ -1,0 +1,92 @@
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Body ---------- */
+body {
+  background: linear-gradient(120deg, #ffd6e8, #c3bef0, #c8e7ff);
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: linear-gradient(135deg, #b9c6ff, #f8b3d0);
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 20px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Page Container (so card stays below navbar) ---------- */
+.page-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 60px);
+  padding-top: 80px;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: #fff;
+  width: 380px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Card Header ---------- */
+.card-header {
+  background: linear-gradient(135deg, #f8b3d0, #b9c6ff);
+  color: #fff;
+  text-align: center;
+  padding: 18px;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+/* ---------- Card Body ---------- */
+.card-body {
+  padding: 25px;
+}
+
+/* ---------- Form ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #e5d4ed;
+  background-color: #faf8ff;
+}
+
+button {
+  background: linear-gradient(135deg, #ffb3c6, #c6afff);
+  border: none;
+  color: #fff;
+  padding: 10px;
+  bor

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Page</title>
+    {% load static %}
+    <style>
+        body {
+            background-image: url("{% static 'images/OIP2.jpg' %}");
+            background-position: center;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            color: rgb(107, 0, 188);
+        }
+
+    </style>
+</head>
+<body>
+    <h1>1st page created</h1>
+    <a href="{% url 'page2' %}">Go to Page 2 ➡️</a>
+</body>
+</html>

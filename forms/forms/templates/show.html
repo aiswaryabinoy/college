@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <div class="container">
+    <h1 style="text-align: center;" >EMPLOYEE DETAILS</h1>
+    <table border="1px solid black">
+        <tr style="text-align: center;">
+            
+            <th>Employee Id</th>
+            <th>Employee Name</th> 
+            <th>Address</th>
+            <th>Update</th>
+            <th>Remove</th>
+        </tr>
+        {% for f in employee %}
+
+        <tr>
+            
+            <td>{{f.empid}}</td>
+            <td>{{f.empname}}</td>           
+            <td>{{f.empaddress}}</td>
+            <td><button type="submit" class="btn btn-success" ><a href="{% url 'edit' f.id %}">Update</a></button></td>
+            <td><button type="submit" class="btn btn-danger" ><a href="{% url 'delete' f.id %}">Delete</a></button></td>
+
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'navbar.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white">
+            Extended Page
+        </div>
+        <div class="card-body text-center">
+            <h2 class="mb-3 text-success">Welcome to the Extended Navbar Page!</h2>
+            <p class="lead text-muted">
+                This page extends your main navigation layout.  
+                You can add more interactive features, pages, or project details here.
+            </p>
+            <hr>
+            <a href="{% url 'page1' %}" class="btn btn-outline-primary btn-lg mt-3">
+                 Go to Page1
+            </a>
+        </div>
+        <div class="card-footer bg-light text-center">
+            <small class="text-muted">© 2025 My First Django Project</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

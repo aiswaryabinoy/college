@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+      {% if messages %}
+      <div class="alert alert-danger alert-dismissible" style="width: 50%; margin-bottom: 15px;">
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+          {% for message in messages %}
+              {{ message }}
+          {% endfor %}
+      </div>
+      {% endif %}
+      <h2>Update Password</h2><br>
+        <div class="card">
+            <form action="{% url 'reset_password_fun' %}" method="post">
+              {% csrf_token %}
+                <input type="password" placeholder="Current Password" name="currentpass" required id="c1"><br><br>
+                <input type="password" placeholder="New Password" name="newpass" required id="c2"><br><br>
+                <input type="password" placeholder="Confirm Password" name="confirmpass" required id="c3"><br><br>
+                <button type="submit" class="button-5">Reset</button>
+            </form>
+        </div>
+    </center>
+
+    
+</body>
+</html>
